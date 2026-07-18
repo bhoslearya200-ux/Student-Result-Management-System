@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1><i class="fa-solid fa-graduation-cap"></i> Student Result Management System</h1>
+
+    <div class="result-box">
+
+        <h2>📊 Result Card</h2>
+
+        <p>👤 <strong>Name:</strong> <span id="showName"></span></p>
+        <p>🆔 <strong>Roll No:</strong> <span id="showRoll"></span></p>
+
+        <p>📝 <strong>Total Marks:</strong> <span id="total"></span></p>
+
+        <p>📈 <strong>Percentage:</strong> <span id="percentage"></span></p>
+
+        <p>🏆 <strong>Grade:</strong> <span id="grade"></span></p>
+
+        <p>✅ <strong>Status:</strong> <span id="status"></span></p>
+
+        <br>
+
+        <button onclick="window.location.href='index.html'">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let name = localStorage.getItem("name");
+let roll = localStorage.getItem("roll");
+
+let sub1 = Number(localStorage.getItem("sub1"));
+let sub2 = Number(localStorage.getItem("sub2"));
+let sub3 = Number(localStorage.getItem("sub3"));
+let sub4 = Number(localStorage.getItem("sub4"));
+let sub5 = Number(localStorage.getItem("sub5"));
+
+let total = sub1 + sub2 + sub3 + sub4 + sub5;
+let percentage = (total / 500) * 100;
+
+let grade = "";
+let status = "";
+
+if (percentage >= 90) {
+    grade = "A+";
+    status = "Pass 🎉";
+} else if (percentage >= 80) {
+    grade = "A";
+    status = "Pass 🎉";
+} else if (percentage >= 70) {
+    grade = "B+";
+    status = "Pass 🎉";
+} else if (percentage >= 60) {
+    grade = "B";
+    status = "Pass 🎉";
+} else if (percentage >= 50) {
+    grade = "C";
+    status = "Pass 🎉";
+} else {
+    grade = "F";
+    status = "Fail ❌";
+}
+
+document.getElementById("showName").innerHTML = name;
+document.getElementById("showRoll").innerHTML = roll;
+document.getElementById("total").innerHTML = total + " / 500";
+document.getElementById("percentage").innerHTML = percentage.toFixed(2) + "%";
+document.getElementById("grade").innerHTML = grade;
+document.getElementById("status").innerHTML = status;
+
+</script>
+
+</body>
+</html>
